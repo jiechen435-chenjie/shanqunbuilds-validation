@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanqun Builds — Validation Experiments</title>
+<meta name="description" content="Two small tools being validated in public by Shanqun (Jie Chen), an indie builder in Shenzhen. Waitlists only — no payment taken.">
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74766a42e42c46649e8043c2f1f96c93"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+  :root{
+    --bg1:#04122e; --bg2:#0a2a63; --bg3:#0e4d8f;
+    --card:rgba(255,255,255,.07); --card-border:rgba(147,197,253,.28);
+    --text:#eef4ff; --muted:#b9cdf2; --accent:#38bdf8; --accent2:#2dd4bf;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(720px 420px at 12% -6%, rgba(56,189,248,.34), transparent 62%),
+      radial-gradient(820px 520px at 92% 4%, rgba(45,212,191,.22), transparent 64%),
+      radial-gradient(900px 700px at 50% 118%, rgba(59,130,246,.30), transparent 66%),
+      linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 52%,var(--bg3) 128%);
+    min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:40px 20px 72px}
+  .badge{display:inline-block;padding:5px 12px;border:1px solid var(--card-border);border-radius:999px;
+    background:rgba(251,191,36,.12);color:#fde68a;font-size:13px;font-weight:600;letter-spacing:.02em}
+  h1{font-size:clamp(30px,5.4vw,48px);line-height:1.12;margin:18px 0 14px;font-weight:800}
+  h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:700px;margin:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:24px;backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(2,10,32,.35)}
+  .card h2{margin:0 0 8px;font-size:22px}
+  .card p{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .card .price{color:var(--text);font-weight:700}
+  a{color:var(--accent)}
+  .cta{display:inline-block;font-weight:700;text-decoration:none;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#03263b;
+    border-radius:12px;padding:11px 18px}
+  .cta:hover{filter:brightness(1.07)}
+  .guide{margin-top:18px}
+  footer{margin-top:44px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Validation experiment · Waitlists only · No payment taken</span>
+  <h1>Two small tools, <span class="hl">validated in public</span></h1>
+  <p class="sub">I'm Shanqun (Jie Chen), an indie builder in Shenzhen. Before building either of these
+  properly, I'm running a two-week validation to see whether anyone actually wants them.
+  Join a waitlist if you'd use one — planned prices are shown so your answer means something.
+  Nothing is for sale yet and no payment is taken.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Bulk Rename Product Images by SKU</h2>
+      <p>For Shopify, Etsy and eBay sellers: paste your SKU list and file names, get a clean
+      <span class="price">SKU_1.jpg</span> naming plan plus an unmatched list. Files never leave your browser.</p>
+      <p>Planned pricing: free up to 20 files, then <span class="price">$9/month or $29 lifetime</span>.</p>
+      <a class="cta" href="sku/">Try the demo &amp; join the waitlist →</a>
+    </section>
+
+    <section class="card">
+      <h2>Bilingual Subtitle Workflow Pack</h2>
+      <p>For Chinese creators posting to TikTok, Shorts and Reels: a local, offline workflow for
+      Chinese–English bilingual subtitles — templates, glossary and tested settings included.</p>
+      <p>Planned pricing: <span class="price">$29 one-time</span>.</p>
+      <a class="cta" href="subtitles/">See what's inside &amp; join the waitlist →</a>
+    </section>
+  </div>
+
+  <section class="card guide">
+    <h2>Free guide: product image naming</h2>
+    <p>The <span class="price">SKU_1.jpg</span> naming convention for Shopify &amp; Etsy sellers —
+    the rules, the five mistakes that break bulk imports, and a pre-upload checklist.</p>
+    <a href="guide/product-image-naming/">Read the guide →</a>
+  </section>
+
+  <footer>
+    Built in public by Shanqun (Jie Chen), an indie builder in Shenzhen.
+    Also free: <a href="https://jiechen435-chenjie.github.io/ai-subscription-true-cost/">AI Subscription True-Cost Calculator</a>.
+    This is a validation experiment — prices shown are planned prices used to measure demand, not an offer for sale.
+  </footer>
+</div>
+</body>
+</html>
