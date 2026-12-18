@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bulk Rename Product Images by SKU — Validation Waitlist</title>
 <meta name="description" content="Rename hundreds of Shopify / Etsy product images to a clean SKU_1.jpg convention in your browser. Files never leave your computer. Join the validation waitlist.">
+<link rel="canonical" href="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/sku/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a2a63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2338bdf8%27/%3E%3Cstop offset=%271%27 stop-color=%27%232dd4bf%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a2a63%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-size=%2734%27 font-weight=%27800%27 fill=%27url(%23g)%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanqun Builds">
+<meta property="og:title" content="Bulk Rename Product Images by SKU — Validation Waitlist">
+<meta property="og:description" content="Rename hundreds of Shopify / Etsy product images to a clean SKU_1.jpg convention in your browser. Files never leave your computer. Join the validation waitlist.">
+<meta property="og:url" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/sku/">
+<meta property="og:image" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bulk Rename Product Images by SKU — Validation Waitlist">
+<meta name="twitter:description" content="Rename hundreds of Shopify / Etsy product images to a clean SKU_1.jpg convention in your browser. Files never leave your computer. Join the validation waitlist.">
+<meta name="twitter:image" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/og-image.png">
 <style>
   :root{
     --bg1:#04122e; --bg2:#0a2a63; --bg3:#0e4d8f;
@@ -69,6 +83,11 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
   @media(max-width:820px){.steps{grid-template-columns:1fr}}
   .steps .n{font-size:26px;font-weight:800;color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  button,.cta{min-height:48px}
+  input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+  .tablewrap{overflow-x:auto}
+  button[disabled]{opacity:.55;cursor:not-allowed}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74766a42e42c46649e8043c2f1f96c93"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -145,18 +164,19 @@ IMG_9999.jpg</textarea>
     If the waitlist stays small, the tool won't be built — and you'll get one honest email saying so.</p>
     <form id="waitlist" novalidate>
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="you@yourstore.com" autocomplete="email" required>
+      <input type="email" id="email" name="email" inputmode="email" aria-describedby="intent-note" placeholder="you@yourstore.com" autocomplete="email" required>
       <p style="margin-top:14px">
         <button class="ghost" id="intent" type="button" aria-pressed="false">
           I'd pay $9/mo or $29 lifetime for this
         </button>
       </p>
-      <p class="note" style="margin-top:8px">Tapping that button only records your intent with your email below —
+      <p class="note" id="intent-note" style="margin-top:8px">Tapping that button only records your intent with your email below —
       it is not a checkout and charges nothing.</p>
       <label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--text);font-weight:500">
         <input type="checkbox" id="sample"> I'd be willing to share a sample SKU list / file-name list to test matching
       </label>
-      <p style="margin-top:16px"><button class="primary" type="submit">Join the waitlist</button></p>
+      <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p style="margin-top:16px"><button class="primary" type="submit" id="submit-btn">Join the waitlist</button></p>
       <div class="msg" id="msg" role="status"></div>
     </form>
   </section>
@@ -182,15 +202,33 @@ const PRODUCT = "sku-image-renamer";
 function tokens(s){
   return s.toLowerCase().replace(/\.[a-z0-9]+$/,"").split(/[^a-z0-9]+/).filter(Boolean);
 }
+function splitCsvLine(line){
+  const out=[]; let cur="", quoted=false;
+  for (let i=0;i<line.length;i++){
+    const c=line[i];
+    if (quoted){
+      if (c==='"' && line[i+1]==='"'){ cur+='"'; i++; }
+      else if (c==='"') quoted=false;
+      else cur+=c;
+    } else if (c==='"') quoted=true;
+    else if (c===","){ out.push(cur.trim()); cur=""; }
+    else cur+=c;
+  }
+  out.push(cur.trim());
+  return out;
+}
 function parseCsv(text){
   const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-  const rows = [];
+  const rows = [], seen = new Set(), dupes = [];
   for (const line of lines){
-    const parts = line.split(",").map(p=>p.trim());
+    const parts = splitCsvLine(line);
     if (parts.length < 1 || !parts[0]) continue;
     if (parts[0].toLowerCase() === "sku") continue; // header
+    if (seen.has(parts[0])){ dupes.push(parts[0]); continue; } // keep first, warn
+    seen.add(parts[0]);
     rows.push({sku:parts[0], title:parts[1]||"", variant:parts[2]||""});
   }
+  rows.dupes = dupes;
   return rows;
 }
 function matchFile(file, rows){
@@ -222,23 +260,36 @@ function runDemo(){
     const ext = (file.match(/\.[a-z0-9]+$/i) || [".jpg"])[0].toLowerCase();
     matched.push({from:file, to:row.sku + "_" + counters[row.sku] + ext, sku:row.sku});
   }
+  if (!rows.length || !files.length){
+    document.getElementById("stats").innerHTML =
+      '<span class="stat">Add at least one SKU row and one file name, then run the demo.</span>';
+    document.getElementById("results").innerHTML = "";
+    return;
+  }
+  const warnings = [];
+  if (rows.dupes && rows.dupes.length)
+    warnings.push("Duplicate SKU rows ignored (kept first): " + rows.dupes.join(", "));
+  const badSku = rows.filter(r=>/[^A-Za-z0-9-]/.test(r.sku)).map(r=>r.sku);
+  if (badSku.length)
+    warnings.push("SKUs with characters outside A-Z, 0-9, hyphen may break imports: " + badSku.join(", "));
   document.getElementById("stats").innerHTML =
     '<span class="stat"><b>' + files.length + '</b> files in</span>' +
     '<span class="stat"><b>' + matched.length + '</b> matched</span>' +
     '<span class="stat"><b>' + unmatched.length + '</b> unmatched (not guessed)</span>' +
     '<span class="stat"><b>' + rows.length + '</b> SKUs</span>';
-  let html = "";
+  let html = warnings.length
+    ? '<p class="note" style="color:var(--warn)">' + warnings.map(esc).join("<br>") + "</p>" : "";
   if (matched.length){
-    html += "<table><thead><tr><th>Current name</th><th>New name</th><th>SKU</th></tr></thead><tbody>";
+    html += "<div class=\"tablewrap\"><table><thead><tr><th>Current name</th><th>New name</th><th>SKU</th></tr></thead><tbody>";
     for (const m of matched)
       html += "<tr><td class='mono'>" + esc(m.from) + "</td><td class='mono'>" + esc(m.to) + "</td><td class='mono'>" + esc(m.sku) + "</td></tr>";
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
   }
   if (unmatched.length){
-    html += "<label>Unmatched — needs a human decision</label><table><tbody>";
+    html += "<label>Unmatched — needs a human decision</label><div class=\"tablewrap\"><table><tbody>";
     for (const u of unmatched)
       html += "<tr><td class='mono unmatched'>" + esc(u) + "</td></tr>";
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
   }
   document.getElementById("results").innerHTML = html;
 }
@@ -262,13 +313,24 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
   const email = document.getElementById("email").value.trim();
   const sample = document.getElementById("sample").checked;
   const show = (cls, text) => { msg.className = "msg show " + cls; msg.textContent = text; };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  const emailEl = document.getElementById("email");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    emailEl.setAttribute("aria-invalid","true"); emailEl.focus();
     show("warnbox", "Please enter a valid email so your waitlist spot (and intent, if tapped) can be counted once per person.");
     return;
   }
-  const payload = {product:PRODUCT, email:email, pay_intent:intent ? "yes_9mo_or_29lifetime" : "no",
+  const q = new URLSearchParams(location.search);
+  const payload = {product:PRODUCT, direction:"sku", email:email,
+                   pay_intent:intent ? "yes_9mo_or_29lifetime" : "no",
                    willing_sample: sample ? "yes" : "no",
-                   source: new URLSearchParams(location.search).get("utm_source") || "direct"};
+                   utm_source: q.get("utm_source") || "direct",
+                   utm_medium: q.get("utm_medium") || "",
+                   utm_campaign: q.get("utm_campaign") || "",
+                   utm_content: q.get("utm_content") || "",
+                   page_url: location.href,
+                   referrer: document.referrer || "",
+                   _gotcha: document.getElementById("gotcha").value,
+                   _subject: "Waitlist: " + PRODUCT};
   if (!FORM_ENDPOINT){
     const text = "Waitlist (" + PRODUCT + "): " + email +
                  " | pay intent: " + payload.pay_intent + " | sample: " + payload.willing_sample;
@@ -277,6 +339,10 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
       "Your entry was copied to the clipboard instead: " + text);
     return;
   }
+  emailEl.removeAttribute("aria-invalid");
+  const btn = document.getElementById("submit-btn");
+  if (btn.disabled) return;
+  btn.disabled = true; const btnText = btn.textContent; btn.textContent = "Sending…";
   try {
     const r = await fetch(FORM_ENDPOINT, {method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
@@ -284,9 +350,10 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     show("ok", "You're on the waitlist" + (intent ? ", with pay intent recorded" : "") +
       ". One email when it's ready — or one honest email if it doesn't get built.");
-    e.target.reset(); intent = false; intentBtn.setAttribute("aria-pressed","false");
+    btn.textContent = "Joined ✓"; e.target.reset(); intent = false; intentBtn.setAttribute("aria-pressed","false");
     intentBtn.textContent = "I'd pay $9/mo or $29 lifetime for this";
   } catch(_){
+    btn.disabled = false; btn.textContent = btnText;
     show("warnbox", "Submission failed — please try again in a moment. Nothing was charged; this is only a waitlist.");
   }
 });
