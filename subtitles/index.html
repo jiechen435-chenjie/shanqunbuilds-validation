@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chinese–English Bilingual Subtitle Workflow Pack — Validation Waitlist</title>
 <meta name="description" content="A local, no-upload workflow for Chinese creators publishing to TikTok, Shorts and Reels with Chinese–English bilingual subtitles. Join the validation waitlist.">
+<link rel="canonical" href="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/subtitles/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a2a63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2338bdf8%27/%3E%3Cstop offset=%271%27 stop-color=%27%232dd4bf%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a2a63%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-size=%2734%27 font-weight=%27800%27 fill=%27url(%23g)%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanqun Builds">
+<meta property="og:title" content="Chinese–English Bilingual Subtitle Workflow Pack — Validation Waitlist">
+<meta property="og:description" content="A local, no-upload workflow for Chinese creators publishing to TikTok, Shorts and Reels with Chinese–English bilingual subtitles. Join the validation waitlist.">
+<meta property="og:url" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/subtitles/">
+<meta property="og:image" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chinese–English Bilingual Subtitle Workflow Pack — Validation Waitlist">
+<meta name="twitter:description" content="A local, no-upload workflow for Chinese creators publishing to TikTok, Shorts and Reels with Chinese–English bilingual subtitles. Join the validation waitlist.">
+<meta name="twitter:image" content="https://jiechen435-chenjie.github.io/shanqunbuilds-validation/og-image.png">
 <style>
   :root{
     --bg1:#04122e; --bg2:#0a2a63; --bg3:#0e4d8f;
@@ -72,6 +86,11 @@
   .amt{font-size:38px;font-weight:800;margin:6px 0}
   footer{margin-top:44px;color:var(--muted);font-size:14px}
   a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  button,.cta{min-height:48px}
+  input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+  .tablewrap{overflow-x:auto}
+  button[disabled]{opacity:.55;cursor:not-allowed}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74766a42e42c46649e8043c2f1f96c93"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -95,7 +114,7 @@
         <span class="tag">Static layout mock</span>
         <div class="speaker">[ your talking-head video here ]</div>
         <div class="subs">
-          <span class="zh" id="sub-zh">免费首月之后，每月扣 S$27.52</span>
+          <span class="zh" id="sub-zh" lang="zh-CN">免费首月之后，每月扣 S$27.52</span>
           <span class="en" id="sub-en">After the free first month, it's S$27.52 every month</span>
         </div>
       </div>
@@ -109,7 +128,7 @@
     <section class="card" aria-labelledby="sample-h">
       <h2 id="sample-h">What the output text looks like</h2>
       <p>Sample lines in the pack's bilingual SRT style (illustrative text, written by hand for this page):</p>
-      <table>
+      <div class="tablewrap"><table>
         <thead><tr><th>中文</th><th>English</th></tr></thead>
         <tbody>
           <tr><td>我自己掏钱测 AI 订阅</td><td>I pay for AI subscriptions myself</td></tr>
@@ -117,12 +136,12 @@
           <tr><td>虚拟卡里钱不够，扣款失败还要罚钱</td><td>Balance too low? The failed charge itself can cost you</td></tr>
           <tr><td>标价不是实扣，汇率和卡费都要算</td><td>The sticker price isn't what you pay — FX and card fees count</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p style="margin-top:16px"><strong style="color:var(--text)">Why a glossary?</strong>
       Generic transcription mangles product names, prices and mixed Chinese–English speech. The pack's core is a
       term glossary + initial-prompt method so “ChatGPT Plus”, “S$27.52” and “虚拟卡” survive transcription.</p>
-      <label>Free sample — glossary preview (5 of 40+ rows)</label>
-      <table>
+      <p style="margin:18px 0 6px"><strong style="color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase">Free sample — glossary preview (5 of 40+ rows)</strong></p>
+      <div class="tablewrap"><table>
         <thead><tr><th>Term</th><th>Keep as</th><th>Common error</th></tr></thead>
         <tbody>
           <tr><td>虚拟卡</td><td>virtual card</td><td>虚你卡 / virtual cat</td></tr>
@@ -131,7 +150,7 @@
           <tr><td>S$27.52</td><td>S$27.52</td><td>27 块 52 / $27.52 (wrong currency)</td></tr>
           <tr><td>续费</td><td>renewal</td><td>续费 → “continue fee”</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="note" style="margin-top:10px">The full one-page glossary sample is sent to waitlist emails during validation.</p>
     </section>
   </div>
@@ -167,18 +186,19 @@
     <p>Leave your email to receive the one-page glossary sample during validation and one launch email if the pack ships.</p>
     <form id="waitlist" novalidate>
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="you@creator.com" autocomplete="email" required>
+      <input type="email" id="email" name="email" inputmode="email" aria-describedby="intent-note" placeholder="you@creator.com" autocomplete="email" required>
       <p style="margin-top:14px">
         <button class="ghost" id="intent" type="button" aria-pressed="false">
           I'd pay $29 one-time for this pack
         </button>
       </p>
-      <p class="note" style="margin-top:8px">Tapping that button only records your intent with your email below —
+      <p class="note" id="intent-note" style="margin-top:8px">Tapping that button only records your intent with your email below —
       it is not a checkout and charges nothing.</p>
       <label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--text);font-weight:500">
         <input type="checkbox" id="sample"> I'd be willing to share a short sample clip to test bilingual subtitles
       </label>
-      <p style="margin-top:16px"><button class="primary" type="submit">Send me the glossary sample</button></p>
+      <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p style="margin-top:16px"><button class="primary" type="submit" id="submit-btn">Send me the glossary sample</button></p>
       <div class="msg" id="msg" role="status"></div>
     </form>
   </section>
@@ -227,13 +247,24 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
   const email = document.getElementById("email").value.trim();
   const sample = document.getElementById("sample").checked;
   const show = (cls, text) => { msg.className = "msg show " + cls; msg.textContent = text; };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  const emailEl = document.getElementById("email");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    emailEl.setAttribute("aria-invalid","true"); emailEl.focus();
     show("warnbox", "Please enter a valid email so the glossary sample can reach you and your intent counts once per person.");
     return;
   }
-  const payload = {product:PRODUCT, email:email, pay_intent:intent ? "yes_29_onetime" : "no",
+  const q = new URLSearchParams(location.search);
+  const payload = {product:PRODUCT, direction:"subtitles", email:email,
+                   pay_intent:intent ? "yes_29_onetime" : "no",
                    willing_sample: sample ? "yes" : "no",
-                   source: new URLSearchParams(location.search).get("utm_source") || "direct"};
+                   utm_source: q.get("utm_source") || "direct",
+                   utm_medium: q.get("utm_medium") || "",
+                   utm_campaign: q.get("utm_campaign") || "",
+                   utm_content: q.get("utm_content") || "",
+                   page_url: location.href,
+                   referrer: document.referrer || "",
+                   _gotcha: document.getElementById("gotcha").value,
+                   _subject: "Waitlist: " + PRODUCT};
   if (!FORM_ENDPOINT){
     const text = "Waitlist (" + PRODUCT + "): " + email +
                  " | pay intent: " + payload.pay_intent + " | sample clip: " + payload.willing_sample;
@@ -242,6 +273,10 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
       "Your entry was copied to the clipboard instead: " + text);
     return;
   }
+  emailEl.removeAttribute("aria-invalid");
+  const btn = document.getElementById("submit-btn");
+  if (btn.disabled) return;
+  btn.disabled = true; const btnText = btn.textContent; btn.textContent = "Sending…";
   try {
     const r = await fetch(FORM_ENDPOINT, {method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
@@ -249,9 +284,10 @@ document.getElementById("waitlist").addEventListener("submit", async (e) => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     show("ok", "You're on the list" + (intent ? ", with pay intent recorded" : "") +
       ". The glossary sample is sent manually during validation — watch your inbox.");
-    e.target.reset(); intent = false; intentBtn.setAttribute("aria-pressed","false");
+    btn.textContent = "Joined ✓"; e.target.reset(); intent = false; intentBtn.setAttribute("aria-pressed","false");
     intentBtn.textContent = "I'd pay $29 one-time for this pack";
   } catch(_){
+    btn.disabled = false; btn.textContent = btnText;
     show("warnbox", "Submission failed — please try again in a moment. Nothing was charged; this is only a waitlist.");
   }
 });
