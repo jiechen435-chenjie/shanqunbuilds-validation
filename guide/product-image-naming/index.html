@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify &amp; Etsy Product Image Naming Convention: The SKU_1.jpg System</title>
+<meta name="description" content="A practical product image naming convention for Shopify and Etsy sellers: SKU_1.jpg rules, variant handling, bulk-import pitfalls, and a checklist before you upload 1,000 images.">
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74766a42e42c46649e8043c2f1f96c93"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+  :root{
+    --bg1:#04122e; --bg2:#0a2a63; --bg3:#0e4d8f;
+    --card:rgba(255,255,255,.07); --card-border:rgba(147,197,253,.28);
+    --text:#eef4ff; --muted:#b9cdf2; --accent:#38bdf8; --accent2:#2dd4bf;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(720px 420px at 12% -6%, rgba(56,189,248,.34), transparent 62%),
+      radial-gradient(820px 520px at 92% 4%, rgba(45,212,191,.22), transparent 64%),
+      radial-gradient(900px 700px at 50% 118%, rgba(59,130,246,.30), transparent 66%),
+      linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 52%,var(--bg3) 128%);
+    min-height:100vh; line-height:1.65;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:36px 20px 72px}
+  .badge{display:inline-block;padding:5px 12px;border:1px solid var(--card-border);border-radius:999px;
+    background:rgba(251,191,36,.12);color:#fde68a;font-size:13px;font-weight:600;letter-spacing:.02em}
+  article{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:34px clamp(20px,5vw,44px);backdrop-filter:blur(8px);
+    box-shadow:0 18px 44px rgba(2,10,32,.35);margin-top:22px}
+  h1{font-size:clamp(27px,4.6vw,40px);line-height:1.18;margin:0 0 18px;font-weight:800}
+  h2{font-size:23px;margin:34px 0 10px}
+  p,li{color:#dbe7fb;font-size:16.5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:rgba(3,14,38,.62);border:1px solid rgba(147,197,253,.22);
+    border-radius:6px;padding:1px 6px}
+  pre{background:rgba(3,14,38,.72);border:1px solid var(--card-border);border-radius:12px;
+    padding:16px 18px;overflow-x:auto}
+  pre code{background:none;border:0;padding:0}
+  ul,ol{padding-left:22px}
+  li{margin:7px 0}
+  ul.checklist{list-style:none;padding-left:2px}
+  ul.checklist li::before{content:"☐ ";color:var(--accent2);font-weight:700}
+  hr{border:0;border-top:1px solid rgba(147,197,253,.25);margin:34px 0}
+  a{color:var(--accent)}
+  footer{margin-top:36px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Free guide · Validation experiment</span>
+  <article>
+<h1>Shopify &amp; Etsy Product Image Naming Convention: The SKU_1.jpg System</h1>
+<p>If your supplier sends product photos named <code>IMG_2041.jpg</code>, <code>DSC_0092.jpg</code> and <code>final-final-v3.png</code>, you already know the pain: bulk imports attach images to the wrong variant, CSV updates can&#x27;t find the files they reference, and nobody on your team can tell which photo belongs to which product without opening it.</p>
+<p>This guide is the naming system I recommend to sellers before they upload — or re-upload — a catalogue. It takes ten minutes to adopt and saves hours on every import after that.</p>
+<h2>The core convention</h2>
+<p>Name every product image after its SKU, with a sequence number:</p>
+<pre><code>SKU_1.jpg    ← main image
+SKU_2.jpg    ← second angle
+SKU_3.jpg    ← detail / lifestyle</code></pre>
+<p>Real examples:</p>
+<pre><code>MUG-BLK-001_1.jpg
+MUG-BLK-001_2.jpg
+MUG-WHT-002_1.jpg
+TEE-NAVY-M-010_1.jpg
+TEE-NAVY-L-011_1.jpg</code></pre>
+<p>Why this works:</p>
+<ul><li><strong>The filename carries the join key.</strong> Your SKU is the one identifier that exists in your store, your spreadsheet and your warehouse. A file named after it can be matched by software — and by humans — without a lookup table.</li><li><strong>Sequence = display order.</strong> <code>_1</code> is always the hero image. When you re-import, order is preserved instead of depending on upload timing.</li><li><strong>Variants stay separate.</strong> <code>TEE-NAVY-M-010</code> and <code>TEE-NAVY-L-011</code> can never be confused, which is exactly the mistake camera filenames cause.</li></ul>
+<h2>The rules that keep it working</h2>
+<ol><li><strong>One SKU, one prefix.</strong> Never reuse a SKU prefix for two products, and never rename a SKU after images are published — external links and CSV references break silently.</li><li><strong>Underscore before the number, nothing after it.</strong> <code>SKU_1.jpg</code>, not <code>SKU-1-front.jpg</code>. Descriptive suffixes feel helpful and break every pattern-matching import. Put &quot;front / side / detail&quot; in your alt text instead, where it helps SEO.</li><li><strong>Lowercase extension, consistent format.</strong> <code>.jpg</code> everywhere (or <code>.webp</code> everywhere). Mixed <code>.JPG</code> / <code>.jpeg</code> / <code>.png</code> sets are a classic cause of &quot;image not found&quot; on case-sensitive systems.</li><li><strong>No spaces, no special characters.</strong> Spaces become <code>%20</code> in URLs and break naive CSV parsers. Stick to letters, numbers, hyphens inside the SKU, and the single underscore separator.</li><li><strong>Pad numbers only if you pass 9 images.</strong> <code>SKU_01.jpg … SKU_12.jpg</code> sorts correctly in file managers; <code>SKU_1 … SKU_12</code> does not. Pick one scheme per catalogue and never mix.</li><li><strong>Keep an unmatched pile — and look at it.</strong> Any file that doesn&#x27;t match a SKU is either a missing product, a wrong SKU, or marketing material. Forcing it onto the nearest product is how wrong photos end up on live listings.</li></ol>
+<h2>Shopify vs. Etsy: what actually differs</h2>
+<ul><li><strong>Shopify</strong> matches bulk-import images by the exact URL/filename you put in the CSV <code>Image Src</code> column, and variant images by the <code>Variant Image</code> column. If your filenames follow the SKU convention, generating those columns is a formula, not a manual task.</li><li><strong>Etsy</strong> is more manual: listings are built one at a time and image order is set in the editor. The convention still pays off in your local folders and when you relist or copy listings — you can find every photo for a SKU in one search.</li><li><strong>eBay and Amazon</strong> sit in between: both accept feed-based image URLs, both punish mismatched variant images with returns. The same convention applies unchanged.</li></ul>
+<h2>The five mistakes that break bulk imports</h2>
+<ol><li><strong>Camera filenames.</strong> <code>IMG_2041.jpg</code> tells software nothing. This is the root cause of most &quot;images attached to the wrong variant&quot; threads in seller communities.</li><li><strong>Renaming after upload.</strong> Renaming files locally after the store has stored its own copies creates two divergent sets. Rename first, upload once.</li><li><strong>Duplicate names across folders.</strong> <code>front.jpg</code> in twelve product folders collapses into one file the moment everything lands in a single import directory or CDN bucket.</li><li><strong>Descriptive chaos.</strong> <code>blue-mug-front-final-USE-THIS.jpg</code> is unmatchable. Description belongs in alt text; identity belongs in the filename.</li><li><strong>Guessing on unmatched files.</strong> If a photo matches no SKU, stop and decide. An unmatched list is a feature, not an error.</li></ol>
+<h2>Pre-upload checklist</h2>
+<ul class="checklist"><li class="check">Every image filename matches <code>SKU_number.ext</code></li><li class="check"><code>_1</code> is the hero image for every SKU</li><li class="check">No spaces, no uppercase extensions, one format throughout</li><li class="check">Unmatched files reviewed by a human, not force-assigned</li><li class="check">Mapping table (old name → new name → SKU) saved with the catalogue export</li><li class="check">Alt text written separately, with the descriptive words the filename no longer carries</li></ul>
+<h2>Doing this for 1,000 images</h2>
+<p>By hand, this is an afternoon of spreadsheet formulas and batch-rename utilities — doable once, miserable every time a supplier drops a new folder on you.</p>
+<p>I&#x27;m validating a small browser tool that does the matching step: paste your SKU list and your current file names, get the <code>SKU_1.jpg</code> rename plan plus the unmatched list, with files never leaving your browser. It&#x27;s not on sale yet — I&#x27;m collecting a waitlist first to see whether enough sellers want it. Planned pricing is free up to 20 files, then $9/month or $29 lifetime.</p>
+<p><strong><a href="../../sku/">Join the validation waitlist →</a></strong></p>
+<p>If you have a catalogue with messy filenames, the most useful thing you can send me is a sample: your SKU list and file-name list (no actual photos needed). That&#x27;s what I&#x27;m testing the matcher against.</p>
+<hr>
+<p>*Written by Shanqun (Jie Chen), an indie builder in Shenzhen. I also maintain a free <a href="https://jiechen435-chenjie.github.io/ai-subscription-true-cost/">AI subscription true-cost calculator</a>.*</p>
+  </article>
+  <footer>
+    <p><a href="../../">← All validation experiments</a> · <a href="../../sku/">SKU image renamer waitlist</a> · <a href="../../subtitles/">Bilingual subtitle pack</a></p>
+  </footer>
+</div>
+</body>
+</html>
