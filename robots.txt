@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiechen435-chenjie.github.io/shanqunbuilds-validation/sitemap.xml
