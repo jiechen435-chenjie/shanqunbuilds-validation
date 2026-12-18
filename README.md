@@ -1,7 +1,7 @@
 # Shanqun Builds — Validation Experiments
 
-A two-week, build-in-public validation experiment by Shanqun (Jie Chen), an indie builder in
-Shenzhen. Two small tools are being tested for real demand before either is built properly.
+A two-week, build-in-public validation experiment by Shanqun (Jie Chen), an indie builder.
+Two small tools are being tested for real demand before either is built properly.
 
 **Nothing here is for sale. No payment is taken, no pre-orders, no checkout.**
 Pages collect waitlist emails and pay-intent signals only. Planned prices are shown so that
