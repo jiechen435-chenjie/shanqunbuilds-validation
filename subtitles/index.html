@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese–English Bilingual Subtitle Workflow Pack — Validation Waitlist</title>
+<meta name="description" content="A local, no-upload workflow for Chinese creators publishing to TikTok, Shorts and Reels with Chinese–English bilingual subtitles. Join the validation waitlist.">
+<style>
+  :root{
+    --bg1:#04122e; --bg2:#0a2a63; --bg3:#0e4d8f;
+    --card:rgba(255,255,255,.07); --card-border:rgba(147,197,253,.28);
+    --text:#eef4ff; --muted:#b9cdf2; --accent:#38bdf8; --accent2:#2dd4bf;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(720px 420px at 12% -6%, rgba(56,189,248,.34), transparent 62%),
+      radial-gradient(820px 520px at 92% 4%, rgba(45,212,191,.22), transparent 64%),
+      radial-gradient(900px 700px at 50% 118%, rgba(59,130,246,.30), transparent 66%),
+      linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 52%,var(--bg3) 128%);
+    min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 72px}
+  .badge{display:inline-block;padding:5px 12px;border:1px solid var(--card-border);border-radius:999px;
+    background:rgba(251,191,36,.12);color:#fde68a;font-size:13px;font-weight:600}
+  h1{font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin:18px 0 14px;font-weight:800}
+  h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:780px;margin:0 0 8px}
+  .honest{color:#fde68a;font-size:15px;margin:10px 0 0;max-width:820px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);
+    padding:22px;backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(2,10,32,.35)}
+  .card h2{margin:0 0 6px;font-size:21px}
+  .card p{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .card ul{margin:8px 0 0;padding-left:19px;color:var(--muted);font-size:15px}
+  .card li{margin:6px 0}
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:14px 0 6px}
+  input[type=email]{width:100%;border:1px solid var(--card-border);border-radius:12px;
+    background:rgba(3,14,38,.62);color:var(--text);padding:12px 14px;font-size:15px}
+  button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700}
+  .primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#03263b;width:100%}
+  .primary:hover{filter:brightness(1.07)}
+  .ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--card-border);width:100%}
+  .ghost[aria-pressed=true]{background:rgba(45,212,191,.22);border-color:var(--accent2);color:#ccfbf1}
+  .note{font-size:14px;color:var(--muted)}
+  .msg{margin-top:14px;padding:13px 15px;border-radius:12px;font-size:15px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.5)}
+  .msg.warnbox{background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.5)}
+  /* Static layout mock — deliberately not footage */
+  .mock{aspect-ratio:9/13;max-height:560px;margin:0 auto;border-radius:22px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(420px 300px at 50% 18%, rgba(56,189,248,.5), transparent 65%),
+      linear-gradient(170deg,#0b2f66 0%,#123f7d 55%,#0a5c63 130%);
+    border:1px solid var(--card-border)}
+  .mock .tag{position:absolute;top:14px;left:14px;font-size:12px;background:rgba(3,14,38,.6);
+    padding:4px 10px;border-radius:999px;color:#fde68a}
+  .mock .speaker{position:absolute;top:24%;left:0;right:0;text-align:center;color:rgba(238,244,255,.75);font-size:15px;padding:0 24px}
+  .subs{position:absolute;left:16px;right:16px;bottom:34px;text-align:center}
+  .subs .zh{display:block;font-size:clamp(19px,3.4vw,25px);font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .subs .en{display:block;margin-top:5px;font-size:clamp(15px,2.7vw,19px);font-weight:600;color:#bae6fd;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+  .toggle{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .toggle button{padding:9px 16px;font-size:14px;background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--card-border)}
+  .toggle button[aria-pressed=true]{background:rgba(56,189,248,.3);border-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(147,197,253,.16);vertical-align:top}
+  th{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .amt{font-size:38px;font-weight:800;margin:6px 0}
+  footer{margin-top:44px;color:var(--muted);font-size:14px}
+  a{color:var(--accent)}
+</style>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "74766a42e42c46649e8043c2f1f96c93"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Validation in progress · Waitlist only · No payment taken</span>
+  <h1>Chinese talking-head videos, <span class="hl">bilingual subtitles</span>, no upload, no monthly fee</h1>
+  <p class="sub">A local workflow pack for Chinese creators publishing to TikTok, YouTube Shorts and Reels:
+  transcribe on your own computer with open-source Whisper tooling, fix the terms generic tools always get wrong,
+  and export clean Chinese–English subtitles in a style built for vertical video.</p>
+  <p class="honest">Honest status: this pack is being validated now. The pipeline is designed and the glossary method is
+  written, but the full end-to-end run on the builder's own machine is still being tested — so there is no demo video
+  on this page yet, only a static layout mock and text samples below. Nothing is for sale yet; the $29 below is a
+  planned price used to measure demand.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="mock-h">
+      <h2 id="mock-h">Subtitle layout preview</h2>
+      <p>Static mock frame for layout only — not footage, not a finished video. Toggle the subtitle mode:</p>
+      <div class="mock" role="img" aria-label="Static mock of a vertical video frame with bilingual subtitles">
+        <span class="tag">Static layout mock</span>
+        <div class="speaker">[ your talking-head video here ]</div>
+        <div class="subs">
+          <span class="zh" id="sub-zh">免费首月之后，每月扣 S$27.52</span>
+          <span class="en" id="sub-en">After the free first month, it's S$27.52 every month</span>
+        </div>
+      </div>
+      <div class="toggle" role="group" aria-label="Subtitle mode">
+        <button type="button" data-mode="both" aria-pressed="true">中文 + English</button>
+        <button type="button" data-mode="en" aria-pressed="false">English only</button>
+        <button type="button" data-mode="zh" aria-pressed="false">中文 only</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sample-h">
+      <h2 id="sample-h">What the output text looks like</h2>
+      <p>Sample lines in the pack's bilingual SRT style (illustrative text, written by hand for this page):</p>
+      <table>
+        <thead><tr><th>中文</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>我自己掏钱测 AI 订阅</td><td>I pay for AI subscriptions myself</td></tr>
+          <tr><td>免费首月之后，每月扣 S$27.52</td><td>After the free first month, it's S$27.52/month</td></tr>
+          <tr><td>虚拟卡里钱不够，扣款失败还要罚钱</td><td>Balance too low? The failed charge itself can cost you</td></tr>
+          <tr><td>标价不是实扣，汇率和卡费都要算</td><td>The sticker price isn't what you pay — FX and card fees count</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><strong style="color:var(--text)">Why a glossary?</strong>
+      Generic transcription mangles product names, prices and mixed Chinese–English speech. The pack's core is a
+      term glossary + initial-prompt method so “ChatGPT Plus”, “S$27.52” and “虚拟卡” survive transcription.</p>
+      <label>Free sample — glossary preview (5 of 40+ rows)</label>
+      <table>
+        <thead><tr><th>Term</th><th>Keep as</th><th>Common error</th></tr></thead>
+        <tbody>
+          <tr><td>虚拟卡</td><td>virtual card</td><td>虚你卡 / virtual cat</td></tr>
+          <tr><td>扣款失败</td><td>failed charge</td><td>扣款失败 → “deduction failure”</td></tr>
+          <tr><td>ChatGPT Plus</td><td>ChatGPT Plus</td><td>Chat GPT 加 / chat gpt plus</td></tr>
+          <tr><td>S$27.52</td><td>S$27.52</td><td>27 块 52 / $27.52 (wrong currency)</td></tr>
+          <tr><td>续费</td><td>renewal</td><td>续费 → “continue fee”</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:10px">The full one-page glossary sample is sent to waitlist emails during validation.</p>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="pack-h">
+      <h2 id="pack-h">What's in the planned pack</h2>
+      <ul>
+        <li>Local setup SOP (Buzz + Whisper.cpp) with model-size guidance for Apple Silicon and Windows</li>
+        <li>Bilingual term-glossary template + initial-prompt recipes for mixed Chinese–English speech</li>
+        <li>Vertical-video subtitle style presets (bilingual stack, EN-only, ZH-only)</li>
+        <li>Batch script: folder of clips → SRT files ready for your editor</li>
+        <li>SRT → CapCut / Premiere / DaVinci import checklist</li>
+        <li>Failure-mode list: prices, product names, punctuation, speaker switches</li>
+      </ul>
+      <p class="note" style="margin-top:12px">The underlying tools (Buzz, Whisper) are free and open source (MIT).
+      You would be paying for the workflow, templates and tested settings — not for the software itself.
+      No footage leaves your computer, and there is no subscription.</p>
+    </section>
+
+    <section class="card" aria-labelledby="price-h">
+      <h2 id="price-h">Planned price <span class="note">(not on sale yet)</span></h2>
+      <div class="amt">$29 <span style="font-size:17px">one-time</span></div>
+      <p>Compared with hosted caption tools at roughly $19–39/month, the pack is meant to pay for itself in
+      the second month — if it works for your videos. That “if” is exactly what this validation is testing.</p>
+      <p class="note">No fake original price, no countdown, no pre-payment. If the waitlist stays small,
+      the pack won't be finished and you'll get one honest email saying so.</p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:18px" aria-labelledby="wait-h">
+    <h2 id="wait-h">Join the validation waitlist + get the free glossary sample</h2>
+    <p>Leave your email to receive the one-page glossary sample during validation and one launch email if the pack ships.</p>
+    <form id="waitlist" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@creator.com" autocomplete="email" required>
+      <p style="margin-top:14px">
+        <button class="ghost" id="intent" type="button" aria-pressed="false">
+          I'd pay $29 one-time for this pack
+        </button>
+      </p>
+      <p class="note" style="margin-top:8px">Tapping that button only records your intent with your email below —
+      it is not a checkout and charges nothing.</p>
+      <label style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--text);font-weight:500">
+        <input type="checkbox" id="sample"> I'd be willing to share a short sample clip to test bilingual subtitles
+      </label>
+      <p style="margin-top:16px"><button class="primary" type="submit">Send me the glossary sample</button></p>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    Built in public by Shanqun (Jie Chen), an indie builder in Shenzhen who posts his real AI subscription bills.
+    Also free: <a href="https://jiechen435-chenjie.github.io/ai-subscription-true-cost/">AI Subscription True-Cost Calculator</a>.
+    Validation page — the price above is a planned price used to measure demand, not an offer for sale.
+  <p><a href="../">← All validation experiments</a> · <a href="../sku/">SKU image renamer</a> · <a href="../guide/product-image-naming/">Product image naming guide</a></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ===== Validation config — filled in before publishing =====
+   FORM_ENDPOINT: Formspree-compatible POST endpoint, e.g. "https://formspree.io/f/xxxxxxx".
+   Leave empty while the page is a local draft: the form then honestly reports that
+   collection is not connected yet and offers a copy-to-clipboard fallback. */
+const FORM_ENDPOINT = "https://formspree.io/f/xkjbvzjn";
+const PRODUCT = "bilingual-subtitle-pack";
+
+/* ---------- Subtitle mode toggle (static mock) ---------- */
+const zh = document.getElementById("sub-zh"), en = document.getElementById("sub-en");
+document.querySelectorAll(".toggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".toggle button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    const mode = btn.dataset.mode;
+    zh.style.display = mode === "en" ? "none" : "block";
+    en.style.display = mode === "zh" ? "none" : "block";
+  });
+});
+
+/* ---------- Waitlist + intent (one submission carries both) ---------- */
+let intent = false;
+const intentBtn = document.getElementById("intent");
+intentBtn.addEventListener("click", () => {
+  intent = !intent;
+  intentBtn.setAttribute("aria-pressed", String(intent));
+  intentBtn.textContent = intent
+    ? "✓ Counted as willing to pay $29 one-time — now add your email below"
+    : "I'd pay $29 one-time for this pack";
+});
+document.getElementById("waitlist").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  const email = document.getElementById("email").value.trim();
+  const sample = document.getElementById("sample").checked;
+  const show = (cls, text) => { msg.className = "msg show " + cls; msg.textContent = text; };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    show("warnbox", "Please enter a valid email so the glossary sample can reach you and your intent counts once per person.");
+    return;
+  }
+  const payload = {product:PRODUCT, email:email, pay_intent:intent ? "yes_29_onetime" : "no",
+                   willing_sample: sample ? "yes" : "no",
+                   source: new URLSearchParams(location.search).get("utm_source") || "direct"};
+  if (!FORM_ENDPOINT){
+    const text = "Waitlist (" + PRODUCT + "): " + email +
+                 " | pay intent: " + payload.pay_intent + " | sample clip: " + payload.willing_sample;
+    try { await navigator.clipboard.writeText(text); } catch(_){}
+    show("warnbox", "Validation draft: email collection is not connected on this preview yet, so nothing was sent. " +
+      "Your entry was copied to the clipboard instead: " + text);
+    return;
+  }
+  try {
+    const r = await fetch(FORM_ENDPOINT, {method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify(payload)});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    show("ok", "You're on the list" + (intent ? ", with pay intent recorded" : "") +
+      ". The glossary sample is sent manually during validation — watch your inbox.");
+    e.target.reset(); intent = false; intentBtn.setAttribute("aria-pressed","false");
+    intentBtn.textContent = "I'd pay $29 one-time for this pack";
+  } catch(_){
+    show("warnbox", "Submission failed — please try again in a moment. Nothing was charged; this is only a waitlist.");
+  }
+});
+</script>
+</body>
+</html>
